@@ -1,0 +1,116 @@
+{{ define "main" }}
+
+<!-- HERO -->
+<section class="hero hero-photo">
+  <div class="container">
+    <div class="hero-copy">
+      <span class="eyebrow">{{ i18n "hero_badge" }}</span>
+      <h1>{{ .Title }}</h1>
+      <p class="lead">{{ .Description }}</p>
+      <div class="hero-buttons">
+        <a href="{{ "/contact/" | relLangURL }}" class="btn lg">{{ i18n "btn_quote" }} <span class="arrow">&#8594;</span></a>
+        <a href="{{ "/services/" | relLangURL }}" class="btn ghost lg">{{ i18n "btn_explore" }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS (inline stat strip below hero) -->
+<section class="stat-strip reveal">
+  <div class="container">
+    {{ range $key, $val := .Site.Data.benefits }}<div class="stat"><b>{{ i18n (printf "benefit_%s" $key) }}</b><span>{{ i18n (printf "benefit_%s_short" $key) }}</span></div>{{ end }}
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">{{ i18n "eyebrow_services" }}</span>
+      <h2>{{ i18n "title_services" }}</h2>
+    </div>
+    <div class="grid-3">
+      {{ range index $.Site.Data "services-order" }}
+      {{ $key := . }}{{ $svc := index $.Site.Data.services $key }}
+      <a href="{{ "/services/" | relLangURL }}#{{ $key }}" class="svc-card reveal">
+        <div class="svc-img">
+          <img src="{{ $svc.image | relURL }}" alt="{{ i18n (printf "svc_%s" $key) }}">
+          <span class="svc-tag">{{ $svc.tag }}</span>
+        </div>
+        <div class="svc-body">
+          <h3>{{ i18n (printf "svc_%s" $key) }}</h3>
+          <p>{{ i18n (printf "svc_%s_desc" $key) }}</p>
+          <span class="svc-learn">{{ i18n "btn_learn" }} <span class="arrow">&#8594;</span></span>
+        </div>
+      </a>
+      {{ end }}
+    </div>
+    <div style="text-align:center;margin-top:34px"><a href="{{ "/services/" | relLangURL }}" class="btn ghost">{{ i18n "btn_view_all" }} &#8594;</a></div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section>
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow">{{ i18n "eyebrow_industries" }}</span><h2>{{ i18n "title_industries" }}</h2></div>
+    <div class="grid-4">
+      {{ range index $.Site.Data "industries-order" }}
+      {{ $key := . }}{{ $val := index $.Site.Data.industries $key }}
+      <a href="{{ "/industries/" | relLangURL }}#{{ $key }}" class="ind-card reveal">
+        <div class="ind-img"><img src="{{ $val.image | relURL }}" alt="{{ i18n (printf "ind8_%s" $key) }}"></div>
+        <div class="ind-body"><strong>{{ i18n (printf "ind8_%s" $key) }}</strong><small>{{ i18n (printf "ind8_%s_tag" $key) }}</small></div>
+      </a>
+      {{ end }}
+    </div>
+    <div style="text-align:center;margin-top:30px"><a href="{{ "/industries/" | relLangURL }}" class="btn ghost">{{ i18n "btn_view_all" }} &#8594;</a></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section>
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow">{{ i18n "eyebrow_process" }}</span><h2>{{ i18n "title_process" }}</h2></div>
+    <div class="grid-4 steps">
+      {{ range $i, $key := (slice "upload" "quote" "machine" "deliver") }}<div class="step reveal"><div class="num">0{{ add $i 1 }}</div><h3>{{ i18n (printf "step_%s" $key) }}</h3><p>{{ i18n (printf "step_%s_desc" $key) }}</p></div>{{ end }}
+    </div>
+  </div>
+</section>
+
+<!-- MATERIALS -->
+<section class="alt">
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow">{{ i18n "eyebrow_materials" }}</span><h2>{{ i18n "title_materials" }}</h2></div>
+    <div class="grid-4">
+      {{ range $key, $val := .Site.Data.materials }}<div class="tile reveal"><span class="ti">{{ $val.short }}</span><span><strong>{{ i18n (printf "m_%s" $key) }}</strong><small>{{ $val.grade }}</small></span></div>{{ end }}
+    </div>
+  </div>
+</section>
+
+<!-- SEO TEXT -->
+<section class="alt">
+  <div class="container"><div class="reveal" style="max-width:920px">
+    <span class="eyebrow">{{ i18n "eyebrow_seo" }}</span>
+    <h2 style="margin-bottom:20px">{{ i18n "title_seo" }}</h2>
+    <p>{{ i18n "seo_body" }}</p>
+  </div></div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow">{{ i18n "eyebrow_faq" }}</span><h2>{{ i18n "title_faq" }}</h2></div>
+    <div class="faq reveal">
+      {{ range $i, $q := .Site.Data.faqs }}<details><summary>{{ i18n (printf "faq_q%d" $i) }}</summary><p>{{ i18n (printf "faq_a%d" $i) }}</p></details>{{ end }}
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding-top:0"><div class="container"><div class="cta-band reveal">
+  <h2>{{ i18n "cta_title" }}</h2>
+  <p>{{ i18n "cta_desc" }}</p>
+  <a href="{{ "/contact/" | relLangURL }}" class="btn lg">{{ i18n "cta_btn" }} <span class="arrow">&#8594;</span></a>
+  <div class="cta-points"><span>{{ i18n "cta_p1" }}</span><span>{{ i18n "cta_p2" }}</span><span>{{ i18n "cta_p3" }}</span><span>{{ i18n "cta_p4" }}</span></div>
+</div></div></section>
+
+{{ end }}

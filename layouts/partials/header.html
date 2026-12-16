@@ -1,0 +1,53 @@
+{{ $page := . }}
+{{ $cur := .Language.Lang }}
+{{ $curName := .Language.LanguageName }}
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="{{ "/" | relLangURL }}" class="brand">
+      <span class="brand-lockup">
+        <img src="{{ "/assets/img/axis-logo.png" | relURL }}" alt="Axis" class="logo-img">
+        <small class="brand-sub">CNC&amp;PRECISION ENGINEERING</small>
+      </span>
+    </a>
+    <button class="menu-toggle" aria-label="Toggle menu">&#9776;</button>
+    <ul class="main-nav">
+      <li><a href="{{ "/" | relLangURL }}"{{ if $page.IsHome }} class="active"{{ end }}>{{ i18n "nav_home" }}</a></li>
+      <li><a href="{{ "/services/" | relLangURL }}">{{ i18n "nav_service" }} <span class="caret">&#9662;</span></a>
+        <div class="dropdown">
+          <a href="{{ "/services/#milling" | relLangURL }}">{{ i18n "svc_milling" }}</a>
+          <a href="{{ "/services/#turning" | relLangURL }}">{{ i18n "svc_turning" }}</a>
+          <a href="{{ "/services/#5axis" | relLangURL }}">{{ i18n "svc_5axis" }}</a>
+          <a href="{{ "/services/#prototype" | relLangURL }}">{{ i18n "svc_prototype" }}</a>
+          <a href="{{ "/services/#laser" | relLangURL }}">{{ i18n "svc_laser" }}</a>
+          <a href="{{ "/services/#fabrication" | relLangURL }}">{{ i18n "svc_fabrication" }}</a>
+        </div>
+      </li>
+      <li><a href="{{ "/industries/" | relLangURL }}">{{ i18n "nav_industries" }} <span class="caret">&#9662;</span></a>
+        <div class="dropdown">
+          {{ range index $page.Site.Data "industries-order" }}
+          {{ $key := . }}
+          <a href="{{ "/industries/" | relLangURL }}#{{ $key }}">{{ i18n (printf "ind8_%s" $key) }}</a>
+          {{ end }}
+        </div>
+      </li>
+      <li><a href="{{ "/about/" | relLangURL }}">{{ i18n "nav_about" }}</a></li>
+      <li><a href="{{ "/blog/" | relLangURL }}">{{ i18n "nav_blog" }}</a></li>
+    </ul>
+    <div class="header-cta">
+      <div class="lang-switcher">
+        <button class="lang-btn" aria-label="Language">&#127760; {{ $curName }} <span class="caret">&#9662;</span></button>
+        <div class="lang-menu">
+          {{ range $page.Site.Languages }}
+            {{ $code := .Lang }}
+            {{ $target := $page.RelPermalink }}
+            {{ if ne $code $cur }}
+              {{ range $page.Translations }}{{ if eq .Language.Lang $code }}{{ $target = .RelPermalink }}{{ end }}{{ end }}
+            {{ end }}
+            <a href="{{ $target }}"{{ if eq $code $cur }} class="current"{{ end }}>{{ .LanguageName }}</a>
+          {{ end }}
+        </div>
+      </div>
+      <a href="{{ "/contact/" | relLangURL }}" class="btn sm">{{ i18n "nav_quote" }} <span class="arrow">&#8594;</span></a>
+    </div>
+  </div>
+</header>

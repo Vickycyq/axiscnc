@@ -1,0 +1,18 @@
+milling:
+  image: "/assets/img/service-milling.png"
+  tag: "±0.01 MM"
+turning:
+  image: "/assets/img/svc-turning.jpg"
+  tag: "SHAFTS & BORES"
+5axis:
+  image: "/assets/img/service-5axis.png"
+  tag: "5-AXIS"
+prototype:
+  image: "/assets/img/svc-prototype.webp"
+  tag: "1–500 PCS"
+laser:
+  image: "/assets/img/svc-laser.webp"
+  tag: "LASER / WATERJET"
+fabrication:
+  image: "/assets/img/svc-fabrication.webp"
+  tag: "WELD / BEND / FINISH"

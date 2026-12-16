@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="{{ .Language.Lang }}"{{ if eq .Language.Lang "ar" }} dir="rtl"{{ end }}>
+{{ partial "head.html" . }}
+<body>
+{{ partial "header.html" . }}
+<main id="main">
+  {{ block "main" . }}{{ end }}
+</main>
+{{ partial "footer.html" . }}
+{{ if eq .Language.Lang "ar" }}<style>.hero .badge,.cta-band,.section-head{text-align:right}.badge-pill,.footer-brand .socials{justify-content:flex-end}.brand-sub,.footer-brand p{direction:rtl}</style>{{ end }}
+<script src="{{ "/assets/js/main.js" | relURL }}"></script>
+</body>
+</html>

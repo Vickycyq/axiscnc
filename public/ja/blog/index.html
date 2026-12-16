@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CNCの知識と情報 | Axis CNC</title>
+<meta name="description" content="CNC加工に関するあらゆる知識をテーマ別に整理しました。基礎から始めるか、今日解決したい課題へ直接お進みください。">
+<link rel="canonical" href="https://axis-cnc.com/ja/blog/">
+<link rel="alternate" hreflang="x-default" href="https://axis-cnc.com/">
+<link rel="alternate" hreflang="en" href="https://axis-cnc.com/blog/"><link rel="alternate" hreflang="es" href="https://axis-cnc.com/es/blog/"><link rel="alternate" hreflang="fr" href="https://axis-cnc.com/fr/blog/"><link rel="alternate" hreflang="pt" href="https://axis-cnc.com/pt/blog/"><link rel="alternate" hreflang="de" href="https://axis-cnc.com/de/blog/"><link rel="alternate" hreflang="it" href="https://axis-cnc.com/it/blog/"><link rel="alternate" hreflang="pl" href="https://axis-cnc.com/pl/blog/"><link rel="alternate" hreflang="ru" href="https://axis-cnc.com/ru/blog/"><link rel="alternate" hreflang="hu" href="https://axis-cnc.com/hu/blog/"><link rel="alternate" hreflang="th" href="https://axis-cnc.com/th/blog/"><link rel="alternate" hreflang="vi" href="https://axis-cnc.com/vi/blog/"><link rel="alternate" hreflang="ms" href="https://axis-cnc.com/ms/blog/"><link rel="alternate" hreflang="id" href="https://axis-cnc.com/id/blog/"><link rel="alternate" hreflang="ko" href="https://axis-cnc.com/ko/blog/"><link rel="alternate" hreflang="sv" href="https://axis-cnc.com/sv/blog/"><link rel="alternate" hreflang="ar" href="https://axis-cnc.com/ar/blog/"><link rel="alternate" hreflang="kk" href="https://axis-cnc.com/kk/blog/"><link rel="alternate" hreflang="uz" href="https://axis-cnc.com/uz/blog/">
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+
+<body>
+
+
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="/ja/" class="brand">
+      <span class="brand-lockup">
+        <img src="/assets/img/axis-logo.png" alt="Axis" class="logo-img">
+        <small class="brand-sub">CNC&amp;PRECISION ENGINEERING</small>
+      </span>
+    </a>
+    <button class="menu-toggle" aria-label="Toggle menu">&#9776;</button>
+    <ul class="main-nav">
+      <li><a href="/ja/">ホーム</a></li>
+      <li><a href="/ja/services/">サービス <span class="caret">&#9662;</span></a>
+        <div class="dropdown">
+          <a href="/ja/services/#milling">CNCフライス加工</a>
+          <a href="/ja/services/#turning">CNC旋盤加工</a>
+          <a href="/ja/services/#5axis">5軸加工</a>
+          <a href="/ja/services/#prototype">試作品加工</a>
+          <a href="/ja/services/#laser">レーザー・ウォータージェット切断</a>
+          <a href="/ja/services/#fabrication">金属加工</a>
+        </div>
+      </li>
+      <li><a href="/ja/industries/">業界 <span class="caret">&#9662;</span></a>
+        <div class="dropdown">
+          
+          
+          <a href="/ja/industries/#aerospace">航空宇宙・防衛</a>
+          
+          
+          <a href="/ja/industries/#robotics">ロボティクス・自動化</a>
+          
+          
+          <a href="/ja/industries/#medical">医療・ヘルスケア</a>
+          
+          
+          <a href="/ja/industries/#automotive">自動車・EV</a>
+          
+          
+          <a href="/ja/industries/#electronics">エレクトロニクス・通信</a>
+          
+          
+          <a href="/ja/industries/#energy">エネルギー</a>
+          
+          
+          <a href="/ja/industries/#marine">海洋</a>
+          
+          
+          <a href="/ja/industries/#instrument">計測・試験機器</a>
+          
+        </div>
+      </li>
+      <li><a href="/ja/about/">会社概要</a></li>
+      <li><a href="/ja/blog/">ブログ</a></li>
+    </ul>
+    <div class="header-cta">
+      <div class="lang-switcher">
+        <button class="lang-btn" aria-label="Language">&#127760; 日本語 <span class="caret">&#9662;</span></button>
+        <div class="lang-menu">
+          
+            
+            
+            
+              
+            
+            <a href="/blog/">English</a>
+          
+            
+            
+            
+              
+            
+            <a href="/es/blog/">Español</a>
+          
+            
+            
+            
+              
+            
+            <a href="/fr/blog/">Français</a>
+          
+            
+            
+            
+              
+            
+            <a href="/pt/blog/">Português</a>
+          
+            
+            
+            
+              
+            
+            <a href="/de/blog/">Deutsch</a>
+          
+            
+            
+            
+              
+            
+            <a href="/it/blog/">Italiano</a>
+          
+            
+            
+            
+              
+            
+            <a href="/pl/blog/">Polski</a>
+          
+            
+            
+            
+              
+            
+            <a href="/ru/blog/">Русский</a>
+          
+            
+            
+            
+              
+            
+            <a href="/hu/blog/">Magyar</a>
+          
+            
+            
+            
+              
+            
+            <a href="/th/blog/">ไทย</a>
+          
+            
+            
+            
+              
+            
+            <a href="/vi/blog/">Tiếng Việt</a>
+          
+            
+            
+            
+              
+            
+            <a href="/ms/blog/">Melayu</a>
+          
+            
+            
+            
+              
+            
+            <a href="/id/blog/">Bahasa Indonesia</a>
+          
+            
+            
+            
+            <a href="/ja/blog/" class="current">日本語</a>
+          
+            
+            
+            
+              
+            
+            <a href="/ko/blog/">한국어</a>
+          
+            
+            
+            
+              
+            
+            <a href="/sv/blog/">Svenska</a>
+          
+            
+            
+            
+              
+            
+            <a href="/ar/blog/">العربية</a>
+          
+            
+            
+            
+              
+            
+            <a href="/kk/blog/">Қазақша</a>
+          
+            
+            
+            
+              
+            
+            <a href="/uz/blog/">Oʻzbekcha</a>
+          
+        </div>
+      </div>
+      <a href="/ja/contact/" class="btn sm">見積もり依頼 <span class="arrow">&#8594;</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  
+<div class="page-banner">
+  <div class="container">
+    <div class="breadcrumb"><a href="/ja/">ホーム</a><span>/</span>CNCの知識と情報</div>
+    <h1>CNCの知識と情報</h1>
+    <p>CNC加工に関するあらゆる知識をテーマ別に整理しました。基礎から始めるか、今日解決したい課題へ直接お進みください。</p>
+  </div>
+</div>
+
+
+
+
+<section style="padding-bottom:50px"><div class="container">
+  <div class="section-head left reveal"><span class="eyebrow">Knowledge Hub</span><h2>Browse by Topic</h2><p>CNC加工に関するあらゆる知識をテーマ別に整理しました。基礎から始めるか、今日解決したい課題へ直接お進みください。</p></div>
+  <div class="res-grid">
+  
+  
+  <div class="res-card reveal">
+    <div class="res-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      
+    </div>
+    <h3 class="res-title">材料・加工ガイド <span class="res-count">(24)</span></h3>
+    <p class="res-desc">材料特性、グレード選定、合金やプラスチックの被削性について。</p>
+    <ul class="res-list">
+      
+      <li><a href="/ja/blog/materials/aluminum-alloys/"><span class="chk">&#10003;</span><span class="res-sub-name">Aluminum Alloys</span><span class="res-sub-count">(6)</span><span class="res-arrow">&#8594;</span></a></li>
+      
+      <li><a href="/ja/blog/materials/stainless-tool-steel/"><span class="chk">&#10003;</span><span class="res-sub-name">Stainless Steel &amp; Tool Steel</span><span class="res-sub-count">(5)</span><span class="res-arrow">&#8594;</span></a></li>
+      
+      <li><a href="/ja/blog/materials/titanium-high-temp/"><span class="chk">&#10003;</span><span class="res-sub-name">Titanium &amp; High-temperature Alloys</span><span class="res-sub-count">(4)</span><span class="res-arrow">&#8594;</span></a></li>
+      
+      <li><a href="/ja/blog/materials/copper-brass-bronze/"><span class="chk">&#10003;</span><span class="res-sub-name">Copper, Brass &amp; Bronze</span><span class="res-sub-count">(3)</span><span class="res-arrow">&#8594;</span></a></li>
+      
+      <li><a href="/ja/blog/materials/engineering-plastics/"><span class="chk">&#10003;</span><span class="res-sub-name">Engineering Plastics</span><span class="res-sub-count">(2)</span><span class="res-arrow">&#8594;</span></a></li>
+      
+      <li><a href="/ja/blog/materials/material-comparison/"><span class="chk">&#10003;</span><span class="res-sub-name">Material Comparison</span><span class="res-sub-count">(1)</span><span class="res-arrow">&#8594;</span></a></li>
+      
+    </ul>
+  </div>
+  
+  
+  <div class="res-card reveal">
+    <div class="res-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1-2 2-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21h-3v-.1a1.7 1.7 0 00-1-1.5 1.7 1.7 0 00-1.9.3l-.1.1-2-2 .1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3v-3h.1a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.9l-.1-.1 2-2 .1.1a1.7 1.7 0 001.9.3 1.7 1.7 0 001-1.5V3h3v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1 2 2-.1.1a1.7 1.7 0 00-.3 1.9 1.7 1.7 0 001.5 1H21v3h-.1a1.7 1.7 0 00-1.5 1z"/></svg>
+      
+    </div>
+    <h3 class="res-title">加工プロセス <span class="res-count">(18)</span></h3>
+    <p class="res-desc">各プロセスの仕組み、使いどころ、最大限に活かす方法。</p>
+    <ul class="res-list">
+      
+      <li><a href="/ja/blog/processes/milling-hsm/"><span class="chk">&#10003;</span><span class="res-sub-name">Milling &amp; High-Speed Machining</span><span class="res-sub-count">(6)</span><span class="res-arrow">&#8594;</span></a></li>
+      
+      <li><a href="/ja/blog/processes/turning-mill-turn/"><span class="chk">&#10003;</span><span class="res-sub-name">Turning &amp; Mill-Turn</span><span class="res-sub-count">(5)</span><span class="res-arrow">&#8594;</span></a></li>
+      
+      <li><a href="/ja/blog/processes/five-axis/"><span class="chk">&#10003;</span><span class="res-sub-name">5-Axis Machining</span><span class="res-sub-count">(4)</span><span class="res-arrow">&#8594;</span></a></li>
+      
+      <li><a href="/ja/blog/processes/edm-wire-cutting/"><span class="chk">&#10003;</span><span class="res-sub-name">EDM &amp; Wire Cutting</span><span class="res-sub-count">(3)</span><span class="res-arrow">&#8594;</span></a></li>
+      
+      <li><a href="/ja/blog/processes/drilling-reaming-tapping/"><span class="chk">&#10003;</span><span class="res-sub-name">Drilling, Reaming, Tapping</span><span class="res-sub-count">(2)</span><span class="res-arrow">&#8594;</span></a></li>
+      
+      <li><a href="/ja/blog/processes/grinding-finishing/"><span class="chk">&#10003;</span><span class="res-sub-name">Grinding &amp; Precision Finishing Processes</span><span class="res-sub-count">(1)</span><span class="res-arrow">&#8594;</span></a></li>
+      
+    </ul>
+  </div>
+  
+  
+  <div class="res-card reveal">
+    <div class="res-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 15L15 2l7 7L9 22zM9 8l2 2M12 5l2 2M6 11l2 2"/></svg>
+      
+    </div>
+    <h3 class="res-title">設計とDFM <span class="res-count">(15)</span></h3>
+    <p class="res-desc">最初の切削前にコストとリードタイムを削る設計ルール。</p>
+    <ul class="res-list">
+      
+      <li><a href="/ja/blog/design/tolerances-fits/"><span class="chk">&#10003;</span><span class="res-sub-name">Tolerances &amp; Fits</span><span class="res-sub-count">(6)</span><span class="res-arrow">&#8594;</span></a></li>
+      
+      <li><a href="/ja/blog/design/dfm-tips/"><span class="chk">&#10003;</span><span class="res-sub-name">DFM Design Tips</span><span class="res-sub-count">(5)</span><span class="res-arrow">&#8594;</span></a></li>
+      
+      <li><a href="/ja/blog/design/thin-wall/"><span class="chk">&#10003;</span><span class="res-sub-name">Thin-wall Design</span><span class="res-sub-count">(4)</span><span class="res-arrow">&#8594;</span></a></li>
+      
+      <li><a href="/ja/blog/design/hole-thread/"><span class="chk">&#10003;</span><span class="res-sub-name">Hole &amp; Thread Design</span><span class="res-sub-count">(3)</span><span class="res-arrow">&#8594;</span></a></li>
+      
+      <li><a href="/ja/blog/design/fixture-tooling/"><span class="chk">&#10003;</span><span class="res-sub-name">Fixture &amp; Tooling Design</span><span class="res-sub-count">(2)</span><span class="res-arrow">&#8594;</span></a></li>
+      
+    </ul>
+  </div>
+  
+  
+  <div class="res-card reveal">
+    <div class="res-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/></svg>
+      
+    </div>
+    <h3 class="res-title">業界アプリケーション <span class="res-count">(16)</span></h3>
+    <p class="res-desc">要求の厳しい分野で精密部品がどう仕様決定・使用されるか。</p>
+    <ul class="res-list">
+      
+      <li><a href="/ja/blog/applications/aerospace-defense/"><span class="chk">&#10003;</span><span class="res-sub-name">Aerospace &amp; Defense</span><span class="res-sub-count">(6)</span><span class="res-arrow">&#8594;</span></a></li>
+      
+      <li><a href="/ja/blog/applications/robotics-automation/"><span class="chk">&#10003;</span><span class="res-sub-name">Robotics &amp; Automation</span><span class="res-sub-count">(5)</span><span class="res-arrow">&#8594;</span></a></li>
+      
+      <li><a href="/ja/blog/applications/medical-devices/"><span class="chk">&#10003;</span><span class="res-sub-name">Medical Devices</span><span class="res-sub-count">(4)</span><span class="res-arrow">&#8594;</span></a></li>
+      
+      <li><a href="/ja/blog/applications/semiconductor/"><span class="chk">&#10003;</span><span class="res-sub-name">Semiconductor Equipment</span><span class="res-sub-count">(3)</span><span class="res-arrow">&#8594;</span></a></li>
+      
+      <li><a href="/ja/blog/applications/automotive-ev/"><span class="chk">&#10003;</span><span class="res-sub-name">Automotive &amp; EV</span><span class="res-sub-count">(2)</span><span class="res-arrow">&#8594;</span></a></li>
+      
+      <li><a href="/ja/blog/applications/instrument-test/"><span class="chk">&#10003;</span><span class="res-sub-name">Instrument &amp; Test Equipment</span><span class="res-sub-count">(1)</span><span class="res-arrow">&#8594;</span></a></li>
+      
+    </ul>
+  </div>
+  
+  
+  <div class="res-card reveal">
+    <div class="res-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2zM19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"/></svg>
+      
+    </div>
+    <h3 class="res-title">表面仕上げ <span class="res-count">(12)</span></h3>
+    <p class="res-desc">外観と性能のための仕上げ、コーティング、後処理。</p>
+    <ul class="res-list">
+      
+      <li><a href="/ja/blog/finishing/anodizing/"><span class="chk">&#10003;</span><span class="res-sub-name">Anodizing</span><span class="res-sub-count">(6)</span><span class="res-arrow">&#8594;</span></a></li>
+      
+      <li><a href="/ja/blog/finishing/passivation-coating/"><span class="chk">&#10003;</span><span class="res-sub-name">Passivation &amp; Coating</span><span class="res-sub-count">(5)</span><span class="res-arrow">&#8594;</span></a></li>
+      
+      <li><a href="/ja/blog/finishing/shot-peening/"><span class="chk">&#10003;</span><span class="res-sub-name">Shot Peening</span><span class="res-sub-count">(4)</span><span class="res-arrow">&#8594;</span></a></li>
+      
+      <li><a href="/ja/blog/finishing/deburring-polishing/"><span class="chk">&#10003;</span><span class="res-sub-name">Deburring &amp; Polishing</span><span class="res-sub-count">(3)</span><span class="res-arrow">&#8594;</span></a></li>
+      
+      <li><a href="/ja/blog/finishing/black-oxide-pvd/"><span class="chk">&#10003;</span><span class="res-sub-name">Black Oxide &amp; PVD Coating</span><span class="res-sub-count">(2)</span><span class="res-arrow">&#8594;</span></a></li>
+      
+    </ul>
+  </div>
+  
+  
+  <div class="res-card reveal">
+    <div class="res-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+    </div>
+    <h3 class="res-title">業界インサイト <span class="res-count">(12)</span></h3>
+    <p class="res-desc">加工部品の購入者向けの価格、調達、市場知識。</p>
+    <ul class="res-list">
+      
+      <li><a href="/ja/blog/insights/cost-pricing/"><span class="chk">&#10003;</span><span class="res-sub-name">Cost &amp; Pricing Guides</span><span class="res-sub-count">(6)</span><span class="res-arrow">&#8594;</span></a></li>
+      
+      <li><a href="/ja/blog/insights/supplier-sourcing/"><span class="chk">&#10003;</span><span class="res-sub-name">Supplier Sourcing Tips</span><span class="res-sub-count">(5)</span><span class="res-arrow">&#8594;</span></a></li>
+      
+      <li><a href="/ja/blog/insights/market-trends/"><span class="chk">&#10003;</span><span class="res-sub-name">Market Trends</span><span class="res-sub-count">(4)</span><span class="res-arrow">&#8594;</span></a></li>
+      
+      <li><a href="/ja/blog/insights/manufacturing-comparisons/"><span class="chk">&#10003;</span><span class="res-sub-name">Manufacturing Comparisons</span><span class="res-sub-count">(3)</span><span class="res-arrow">&#8594;</span></a></li>
+      
+    </ul>
+  </div>
+  
+  </div>
+</div></section>
+
+
+
+
+<section style="padding-top:0"><div class="container"><div class="cta-band reveal">
+  <h2>部品の加工を始めませんか？</h2><p>CADファイルをアップロードし、24時間以内に詳細な見積もりを受け取りましょう。 隠れた料金はありません。サプライズもありません。あるのは期限どおりに届く精密部品だけです。</p>
+  <a href="/ja/contact/" class="btn lg">無料見積もりを取得 &#8594;</a>
+</div></div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="/ja/" class="brand"><span class="brand-lockup">
+        <img src="/assets/img/axis-logo.png" alt="Axis" class="logo-img">
+        <small class="brand-sub">CNC&amp;PRECISION ENGINEERING</small>
+      </span></a>
+      <p>中国深圳のCNC加工サービス。世界中のバイヤー向けに、フライス・旋盤・板金部品をオーダーメイドで提供します。中国で信頼できるCNC加工パートナーです。</p>
+    </div>
+
+    <div class="footer-col"><h4>メインメニュー</h4>
+      <a href="/ja/">ホーム</a>
+      <a href="/ja/services/">サービス</a>
+      <a href="/ja/industries/">業界</a>
+      <a href="/ja/about/">会社概要</a>
+      <a href="/ja/blog/">ブログ</a>
+    </div>
+
+    <div class="footer-col"><h4>サービス</h4>
+      <a href="/ja/services/#milling">CNCフライス加工</a>
+      <a href="/ja/services/#turning">CNC旋盤加工</a>
+      <a href="/ja/services/#5axis">5軸加工</a>
+      <a href="/ja/services/#prototype">試作品加工</a>
+      <a href="/ja/services/#laser">レーザー・ウォータージェット切断</a>
+      <a href="/ja/services/#fabrication">金属加工</a>
+    </div>
+
+    <div class="footer-col"><h4>業界</h4>
+      
+      
+      <a href="/ja/industries/#aerospace">航空宇宙・防衛</a>
+      
+      
+      <a href="/ja/industries/#robotics">ロボティクス・自動化</a>
+      
+      
+      <a href="/ja/industries/#medical">医療・ヘルスケア</a>
+      
+      
+      <a href="/ja/industries/#automotive">自動車・EV</a>
+      
+      
+      <a href="/ja/industries/#electronics">エレクトロニクス・通信</a>
+      
+      
+      <a href="/ja/industries/#energy">エネルギー</a>
+      
+      
+      <a href="/ja/industries/#marine">海洋</a>
+      
+      
+      <a href="/ja/industries/#instrument">計測・試験機器</a>
+      
+    </div>
+
+    <div class="footer-col"><h4>お問い合わせ</h4>
+      <a href="mailto:business@axiscnc.cn">business@axiscnc.cn</a>
+      <a href="tel:+8613128275412">+86 13128275412</a>
+      <a href="tel:+8617754098178">+86 17754098178</a>
+      <span style="font-size:14px;color:var(--muted)">Pingshan District, Shenzhen, China</span>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; <span data-year>2026</span> Axis CNC. 無断転載を禁じます。</span>
+    <span><a href="#">Privacy Policy</a> &nbsp; <a href="#">Terms of Service</a></span>
+  </div>
+</footer>
+<div class="mobile-quote"><a href="/ja/contact/" class="btn">見積もり依頼 <span class="arrow">&#8594;</span></a></div>
+
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

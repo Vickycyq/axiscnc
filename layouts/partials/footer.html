@@ -1,0 +1,47 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="{{ "/" | relLangURL }}" class="brand"><span class="brand-lockup">
+        <img src="{{ "/assets/img/axis-logo.png" | relURL }}" alt="Axis" class="logo-img">
+        <small class="brand-sub">CNC&amp;PRECISION ENGINEERING</small>
+      </span></a>
+      <p>{{ i18n "footer_desc" }}</p>
+    </div>
+
+    <div class="footer-col"><h4>{{ i18n "footer_mainmenu" }}</h4>
+      <a href="{{ "/" | relLangURL }}">{{ i18n "nav_home" }}</a>
+      <a href="{{ "/services/" | relLangURL }}">{{ i18n "nav_service" }}</a>
+      <a href="{{ "/industries/" | relLangURL }}">{{ i18n "nav_industries" }}</a>
+      <a href="{{ "/about/" | relLangURL }}">{{ i18n "nav_about" }}</a>
+      <a href="{{ "/blog/" | relLangURL }}">{{ i18n "nav_blog" }}</a>
+    </div>
+
+    <div class="footer-col"><h4>{{ i18n "nav_service" }}</h4>
+      <a href="{{ "/services/#milling" | relLangURL }}">{{ i18n "svc_milling" }}</a>
+      <a href="{{ "/services/#turning" | relLangURL }}">{{ i18n "svc_turning" }}</a>
+      <a href="{{ "/services/#5axis" | relLangURL }}">{{ i18n "svc_5axis" }}</a>
+      <a href="{{ "/services/#prototype" | relLangURL }}">{{ i18n "svc_prototype" }}</a>
+      <a href="{{ "/services/#laser" | relLangURL }}">{{ i18n "svc_laser" }}</a>
+      <a href="{{ "/services/#fabrication" | relLangURL }}">{{ i18n "svc_fabrication" }}</a>
+    </div>
+
+    <div class="footer-col"><h4>{{ i18n "nav_industries" }}</h4>
+      {{ range index $.Site.Data "industries-order" }}
+      {{ $key := . }}
+      <a href="{{ "/industries/" | relLangURL }}#{{ $key }}">{{ i18n (printf "ind8_%s" $key) }}</a>
+      {{ end }}
+    </div>
+
+    <div class="footer-col"><h4>{{ i18n "footer_contact" }}</h4>
+      <a href="mailto:business@axiscnc.cn">business@axiscnc.cn</a>
+      <a href="tel:+8613128275412">+86 13128275412</a>
+      <a href="tel:+8617754098178">+86 17754098178</a>
+      <span style="font-size:14px;color:var(--muted)">Pingshan District, Shenzhen, China</span>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; <span data-year>2026</span> Axis CNC. {{ i18n "footer_rights" }}</span>
+    <span><a href="#">{{ "Privacy Policy" }}</a> &nbsp; <a href="#">{{ "Terms of Service" }}</a></span>
+  </div>
+</footer>
+<div class="mobile-quote"><a href="{{ "/contact/" | relLangURL }}" class="btn">{{ i18n "nav_quote" }} <span class="arrow">&#8594;</span></a></div>

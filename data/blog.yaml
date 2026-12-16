@@ -1,0 +1,88 @@
+materials:
+  icon: layers
+  count: 24
+  subs:
+    - slug: "aluminum-alloys"
+      count: 6
+    - slug: "stainless-tool-steel"
+      count: 5
+    - slug: "titanium-high-temp"
+      count: 4
+    - slug: "copper-brass-bronze"
+      count: 3
+    - slug: "engineering-plastics"
+      count: 2
+    - slug: "material-comparison"
+      count: 1
+processes:
+  icon: gear
+  count: 18
+  subs:
+    - slug: "milling-hsm"
+      count: 6
+    - slug: "turning-mill-turn"
+      count: 5
+    - slug: "five-axis"
+      count: 4
+    - slug: "edm-wire-cutting"
+      count: 3
+    - slug: "drilling-reaming-tapping"
+      count: 2
+    - slug: "grinding-finishing"
+      count: 1
+design:
+  icon: ruler
+  count: 15
+  subs:
+    - slug: "tolerances-fits"
+      count: 6
+    - slug: "dfm-tips"
+      count: 5
+    - slug: "thin-wall"
+      count: 4
+    - slug: "hole-thread"
+      count: 3
+    - slug: "fixture-tooling"
+      count: 2
+applications:
+  icon: globe
+  count: 16
+  subs:
+    - slug: "aerospace-defense"
+      count: 6
+    - slug: "robotics-automation"
+      count: 5
+    - slug: "medical-devices"
+      count: 4
+    - slug: "semiconductor"
+      count: 3
+    - slug: "automotive-ev"
+      count: 2
+    - slug: "instrument-test"
+      count: 1
+finishing:
+  icon: sparkle
+  count: 12
+  subs:
+    - slug: "anodizing"
+      count: 6
+    - slug: "passivation-coating"
+      count: 5
+    - slug: "shot-peening"
+      count: 4
+    - slug: "deburring-polishing"
+      count: 3
+    - slug: "black-oxide-pvd"
+      count: 2
+insights:
+  icon: chart
+  count: 12
+  subs:
+    - slug: "cost-pricing"
+      count: 6
+    - slug: "supplier-sourcing"
+      count: 5
+    - slug: "market-trends"
+      count: 4
+    - slug: "manufacturing-comparisons"
+      count: 3

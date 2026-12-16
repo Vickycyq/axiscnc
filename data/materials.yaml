@@ -1,0 +1,24 @@
+aluminium:
+  short: "AL"
+  grade: "6061/7075"
+stainless:
+  short: "SS"
+  grade: "304/316"
+titanium:
+  short: "TI"
+  grade: "Grade 5"
+brass:
+  short: "BR"
+  grade: "C360"
+carbon:
+  short: "CF"
+  grade: "Composite"
+peek:
+  short: "PE"
+  grade: "High-perf"
+delrin:
+  short: "DE"
+  grade: "Engineering"
+inconel:
+  short: "IN"
+  grade: "Exotic"

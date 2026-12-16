@@ -1,0 +1,11 @@
+# Hugo build cache / temp
+resources/_gen/
+hugo_stats.json
+*.log
+.DS_Store
+
+# Temp diagnostic files
+_check.html
+_h.html
+_m.html
+_diag.html

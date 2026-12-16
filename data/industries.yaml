@@ -1,0 +1,16 @@
+aerospace:
+  image: "/assets/img/industries/aerospace-defense.jpg"
+robotics:
+  image: "/assets/img/industries/robotics-automation.jpg"
+medical:
+  image: "/assets/img/industries/medical-healthcare.jpg"
+automotive:
+  image: "/assets/img/industries/automotive-ev.jpg"
+electronics:
+  image: "/assets/img/industries/electronics-telecom.jpg"
+energy:
+  image: "/assets/img/industries/energy.jpg"
+marine:
+  image: "/assets/img/industries/marine.jpg"
+instrument:
+  image: "/assets/img/industries/instrument-test.jpg"

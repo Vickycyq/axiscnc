@@ -1,0 +1,95 @@
+baseURL = "https://axis-cnc.com/"
+languageCode = "en"
+title = "Axis CNC — Precision CNC Machining Services"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+enableGitInfo = false
+
+[params]
+  description = "China-based CNC machining supplier in Shenzhen. Custom milling, turning, rapid prototyping, 5-axis machining and sheet metal fabrication with no MOQ."
+
+[permalinks]
+  page = "/:slug/"
+
+# ---------- Languages ----------
+[Languages.en]
+  languageName = "English"
+  weight = 1
+  contentDir = "content/en"
+[Languages.es]
+  languageName = "Español"
+  weight = 2
+  contentDir = "content/es"
+[Languages.fr]
+  languageName = "Français"
+  weight = 3
+  contentDir = "content/fr"
+[Languages.pt]
+  languageName = "Português"
+  weight = 4
+  contentDir = "content/pt"
+[Languages.de]
+  languageName = "Deutsch"
+  weight = 5
+  contentDir = "content/de"
+[Languages.it]
+  languageName = "Italiano"
+  weight = 6
+  contentDir = "content/it"
+[Languages.pl]
+  languageName = "Polski"
+  weight = 7
+  contentDir = "content/pl"
+[Languages.ru]
+  languageName = "Русский"
+  weight = 8
+  contentDir = "content/ru"
+[Languages.hu]
+  languageName = "Magyar"
+  weight = 9
+  contentDir = "content/hu"
+[Languages.th]
+  languageName = "ไทย"
+  weight = 10
+  contentDir = "content/th"
+[Languages.vi]
+  languageName = "Tiếng Việt"
+  weight = 11
+  contentDir = "content/vi"
+[Languages.ms]
+  languageName = "Melayu"
+  weight = 12
+  contentDir = "content/ms"
+[Languages.id]
+  languageName = "Bahasa Indonesia"
+  weight = 13
+  contentDir = "content/id"
+[Languages.ja]
+  languageName = "日本語"
+  weight = 14
+  contentDir = "content/ja"
+[Languages.ko]
+  languageName = "한국어"
+  weight = 15
+  contentDir = "content/ko"
+[Languages.sv]
+  languageName = "Svenska"
+  weight = 16
+  contentDir = "content/sv"
+[Languages.ar]
+  languageName = "العربية"
+  weight = 17
+  contentDir = "content/ar"
+  languageDirection = "rtl"
+[Languages.kk]
+  languageName = "Қазақша"
+  weight = 18
+  contentDir = "content/kk"
+[Languages.uz]
+  languageName = "Oʻzbekcha"
+  weight = 19
+  contentDir = "content/uz"
+
+[markup.goldmark.renderer]
+  unsafe = true

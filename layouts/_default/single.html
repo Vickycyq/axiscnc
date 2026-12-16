@@ -1,0 +1,125 @@
+{{ define "main" }}
+<div class="page-banner">
+  <div class="container">
+    <div class="breadcrumb"><a href="{{ "/" | relLangURL }}">{{ i18n "nav_home" }}</a><span>/</span>{{ .Title }}</div>
+    <h1>{{ .Title }}</h1>
+    <p>{{ .Description }}</p>
+  </div>
+</div>
+
+{{ $layout := .Params.layout }}
+
+{{ if eq $layout "services" }}
+<section><div class="container">
+  <div class="grid-3">
+    {{ range index $.Site.Data "services-order" }}
+    {{ $key := . }}{{ $svc := index $.Site.Data.services $key }}
+    <div id="{{ $key }}" class="svc-card reveal">
+      <div class="svc-img">
+        <img src="{{ $svc.image | relURL }}" alt="{{ i18n (printf "svc_%s" $key) }}">
+        <span class="svc-tag">{{ $svc.tag }}</span>
+      </div>
+      <div class="svc-body">
+        <h3>{{ i18n (printf "svc_%s" $key) }}</h3>
+        <p>{{ i18n (printf "svc_%s_desc" $key) }}</p>
+        <a href="{{ "/contact/" | relLangURL }}" class="svc-learn">{{ i18n "btn_learn" }} <span class="arrow">&#8594;</span></a>
+      </div>
+    </div>
+    {{ end }}
+  </div>
+</div></section>
+
+{{ else if eq $layout "industries" }}
+<section><div class="container"><div class="grid-4">
+  {{ range index $.Site.Data "industries-order" }}
+  {{ $key := . }}{{ $val := index $.Site.Data.industries $key }}
+  <a id="{{ $key }}" href="{{ "/contact/" | relLangURL }}" class="ind-card reveal">
+    <div class="ind-img"><img src="{{ $val.image | relURL }}" alt="{{ i18n (printf "ind8_%s" $key) }}"></div>
+    <div class="ind-body"><strong>{{ i18n (printf "ind8_%s" $key) }}</strong><small>{{ i18n (printf "ind8_%s_tag" $key) }}</small></div>
+  </a>
+  {{ end }}
+</div></div></section>
+
+{{ else if eq $layout "quality" }}
+<section><div class="container"><div class="grid-4">
+  <div class="card reveal"><h3>CMM Inspection</h3><p>{{ i18n "qc_cmm" }}</p></div>
+  <div class="card reveal"><h3>{{ "Material Certificates" }}</h3><p>{{ i18n "qc_mat" }}</p></div>
+  <div class="card reveal"><h3>{{ "Certificate of Conformance" }}</h3><p>{{ i18n "qc_coc" }}</p></div>
+  <div class="card reveal"><h3>{{ "First Article Inspection" }}</h3><p>{{ i18n "qc_fai" }}</p></div>
+</div></div></section>
+
+{{ else if eq $layout "about" }}
+<section><div class="container"><div class="reveal" style="max-width:900px">
+  <p style="margin-bottom:18px">{{ i18n "about_p1" }}</p>
+  <p style="margin-bottom:18px">{{ i18n "about_p2" }}</p>
+  <p>{{ i18n "about_p3" }}</p>
+</div></div></section>
+
+{{ else if eq $layout "gallery" }}
+<section><div class="container"><div class="grid-4">
+  <div class="gallery-item reveal"><img src="{{ "/assets/img/service-milling.png" | relURL }}" alt="milling"><div class="cap">{{ i18n "gal_milling" }}</div></div>
+  <div class="gallery-item reveal"><img src="{{ "/assets/img/service-5axis.png" | relURL }}" alt="5-axis"><div class="cap">{{ i18n "gal_5axis" }}</div></div>
+  <div class="gallery-item reveal"><img src="{{ "/assets/img/service-turning.png" | relURL }}" alt="turning"><div class="cap">{{ i18n "gal_turning" }}</div></div>
+  <div class="gallery-item reveal"><img src="{{ "/assets/img/quality-cmm.png" | relURL }}" alt="inspection"><div class="cap">{{ i18n "gal_qc" }}</div></div>
+</div></div></section>
+
+{{ else if eq $layout "blog" }}
+<section style="padding-bottom:50px"><div class="container">
+  <div class="section-head left reveal"><span class="eyebrow">{{ "Knowledge Hub" }}</span><h2>{{ "Browse by Topic" }}</h2><p>{{ .Description }}</p></div>
+  <div class="res-grid">
+  {{ range index $.Site.Data "blog-order" }}
+  {{ $cat := . }}{{ $obj := index $.Site.Data.blog $cat }}
+  <div class="res-card reveal">
+    <div class="res-icon">
+      {{ if eq $obj.icon "layers" }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      {{ else if eq $obj.icon "gear" }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1-2 2-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21h-3v-.1a1.7 1.7 0 00-1-1.5 1.7 1.7 0 00-1.9.3l-.1.1-2-2 .1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3v-3h.1a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.9l-.1-.1 2-2 .1.1a1.7 1.7 0 001.9.3 1.7 1.7 0 001-1.5V3h3v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1 2 2-.1.1a1.7 1.7 0 00-.3 1.9 1.7 1.7 0 001.5 1H21v3h-.1a1.7 1.7 0 00-1.5 1z"/></svg>
+      {{ else if eq $obj.icon "ruler" }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 15L15 2l7 7L9 22zM9 8l2 2M12 5l2 2M6 11l2 2"/></svg>
+      {{ else if eq $obj.icon "globe" }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/></svg>
+      {{ else if eq $obj.icon "sparkle" }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2zM19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"/></svg>
+      {{ else }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>{{ end }}
+    </div>
+    <h3 class="res-title">{{ i18n (printf "blog_cat_%s" $cat) }} <span class="res-count">({{ $obj.count }})</span></h3>
+    <p class="res-desc">{{ i18n (printf "blog_cat_%s_desc" $cat) }}</p>
+    <ul class="res-list">
+      {{ range $obj.subs }}
+      <li><a href="{{ printf "/blog/%s/%s/" $cat .slug | relLangURL }}"><span class="chk">&#10003;</span><span class="res-sub-name">{{ i18n (printf "blog_sub_%s_%s" $cat .slug) }}</span><span class="res-sub-count">({{ .count }})</span><span class="res-arrow">&#8594;</span></a></li>
+      {{ end }}
+    </ul>
+  </div>
+  {{ end }}
+  </div>
+</div></section>
+
+{{ else if eq $layout "contact" }}
+<section><div class="container"><div class="contact-grid">
+  <div class="reveal"><div class="info-card">
+    <h3>{{ "Talk to Our Engineering Team" }}</h3>
+    <div class="info-row"><span class="ii">&#9993;</span><span><strong>{{ "Business Email" }}</strong><a href="mailto:business@axiscnc.cn">business@axiscnc.cn</a></span></div>
+    <div class="info-row"><span class="ii">&#9742;</span><span><strong>{{ "WhatsApp / Phone" }}</strong><a href="tel:+8613128275412">+86 13128275412</a><br><a href="tel:+8617754098178">+86 17754098178</a></span></div>
+    <div class="info-row"><span class="ii">&#9679;</span><span><strong>{{ "Location" }}</strong><span>Pingshan District, Shenzhen, China</span></span></div>
+  </div></div>
+  <div class="reveal"><form class="quote-form" id="quoteForm" onsubmit="return false;">
+    <h3 style="margin-bottom:20px">{{ i18n "form_title" }}</h3>
+    <div class="form-grid">
+      <div class="field"><label>{{ i18n "form_name" }} *</label><input type="text" required></div>
+      <div class="field"><label>{{ i18n "form_email" }} *</label><input type="email" required></div>
+      <div class="field"><label>{{ i18n "form_company" }}</label><input type="text"></div>
+      <div class="field"><label>{{ i18n "form_country" }}</label><input type="text"></div>
+      <div class="field"><label>{{ i18n "form_service" }}</label><select><option>{{ i18n "svc_milling" }}</option><option>{{ i18n "svc_turning" }}</option><option>{{ i18n "svc_5axis" }}</option></select></div>
+      <div class="field"><label>{{ i18n "form_material" }}</label><select><option>{{ i18n "m_aluminium" }}</option><option>{{ i18n "m_stainless" }}</option><option>{{ i18n "m_titanium" }}</option></select></div>
+      <div class="field"><label>{{ i18n "form_qty" }}</label><input type="text"></div>
+      <div class="field"><label>{{ i18n "form_tolerance" }}</label><input type="text"></div>
+      <div class="field full"><label>{{ i18n "form_details" }} *</label><textarea required></textarea></div>
+      <div class="field full"><label>{{ i18n "form_files" }}</label><input type="file" multiple style="padding:10px"></div>
+    </div>
+    <button type="submit" class="btn lg" style="width:100%;margin-top:22px">{{ i18n "form_send" }} &#8594;</button>
+  </form></div>
+</div></div></section>
+{{ end }}
+
+<!-- CTA -->
+<section style="padding-top:0"><div class="container"><div class="cta-band reveal">
+  <h2>{{ i18n "cta_title" }}</h2><p>{{ i18n "cta_desc" }}</p>
+  <a href="{{ "/contact/" | relLangURL }}" class="btn lg">{{ i18n "cta_btn" }} &#8594;</a>
+</div></div></section>
+{{ end }}
