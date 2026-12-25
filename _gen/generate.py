@@ -30,7 +30,7 @@ for code, tr in ALL.items():
     merged.update(i18n_ind.i18n_for(code))  # 8 revised industry names + tags
     merged.update(i18n_blog.cat_i18n(code))  # 6 blog categories
     merged.update(i18n_blog.sub_i18n(code))  # blog subcategories
-    merged["footer_desc"] = i18n_extra.FOOTER_DESC.get(code, i18n_extra.FOOTER_DESC["en"])
+    merged["footer_desc"] = i18n_extra.FOOTER_DESC["en"]
     merged["footer_mainmenu"] = i18n_extra.FOOTER_MAINMENU.get(code, i18n_extra.FOOTER_MAINMENU["en"])
     # Ensure every base key exists
     for key, val in d.EN.items():

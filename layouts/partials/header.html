@@ -22,16 +22,7 @@
           <a href="{{ "/services/#fabrication" | relLangURL }}">{{ i18n "svc_fabrication" }}</a>
         </div>
       </li>
-      <li><a href="{{ "/industries/" | relLangURL }}">{{ i18n "nav_industries" }} <span class="caret">&#9662;</span></a>
-        <div class="dropdown">
-          {{ range index $page.Site.Data "industries-order" }}
-          {{ $key := . }}
-          <a href="{{ "/industries/" | relLangURL }}#{{ $key }}">{{ i18n (printf "ind8_%s" $key) }}</a>
-          {{ end }}
-        </div>
-      </li>
-      <li><a href="{{ "/about/" | relLangURL }}">{{ i18n "nav_about" }}</a></li>
-      <li><a href="{{ "/blog/" | relLangURL }}">{{ i18n "nav_blog" }}</a></li>
+      <li><a href="{{ "/" | relLangURL }}#about-us">{{ i18n "nav_about" }}</a></li>
     </ul>
     <div class="header-cta">
       <div class="lang-switcher">

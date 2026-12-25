@@ -172,7 +172,7 @@ FOOTER_MAINMENU = {
 
 # Footer logo description — overrides language-specific versions for consistency.
 FOOTER_DESC = {
-    "en": "CNC machining services in Shenzhen, China. Custom milling, turning and sheet-metal parts for buyers worldwide. Your reliable CNC machining partner in China.",
+    "en": "Axis is a Shenzhen-based metalworking partner for custom parts and non-standard machinery. Combining modern fabrication equipment with proven production workflows, we cover laser cutting, casting follow-up work and precision machining for a wide range of industrial applications.",
     "es": "Servicios de mecanizado CNC en Shenzhen, China. Piezas fresadas, torneadas y de chapa metálica personalizadas para compradores de todo el mundo. Su socio fiable de mecanizado CNC en China.",
     "fr": "Services d'usinage CNC à Shenzhen, en Chine. Pièces fraisées, tournées et tôlerie sur mesure pour acheteurs du monde entier. Votre partenaire fiable d'usinage CNC en Chine.",
     "pt": "Serviços de usinagem CNC em Shenzhen, China. Peças fresadas, torneadas e de chapas metálicas personalizadas para compradores em todo o mundo. Seu parceiro confiável de usinagem CNC na China.",
