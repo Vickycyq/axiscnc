@@ -71,7 +71,7 @@ EN = {
     "strip_engineering_desc": "DFM support and hands-on engineering on every order.",
 
     "home_about_eyebrow": "About Us",
-    "home_about_title": "About Axis CNC",
+    "home_about_title": "About Axis",
     "home_about_p1": "Axis is a Shenzhen-based metalworking partner for custom parts and non-standard machinery. Combining modern fabrication equipment with proven production workflows, we cover laser cutting, casting follow-up work and precision machining for a wide range of industrial applications.",
     "home_about_p2": "Our shop produces bespoke machine components, embedded and irregular steel structures, pipe elbows and reducers, steel cover plates, anchor bolts, photovoltaic brackets, and tight-tolerance machined steel parts.",
     "home_about_p3": "One team handles the whole order: material procurement, fabrication, machining, assembly, installation, inspection, delivery and after-sales support — adapted to the specific requirements of each customer.",

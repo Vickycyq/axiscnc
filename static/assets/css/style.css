@@ -664,22 +664,28 @@ html[dir="rtl"] .dropdown { left: auto; right: 0; }
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
 @keyframes spin-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
 
-/* ---------- About Us ---------- */
-.about-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
+/* ---------- About Us (big image + 3 thumbs matched to left text height) ---------- */
+.about-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: stretch; }
 .about-copy h2 { margin-bottom: 22px; }
 .about-copy p { font-size: 15.5px; line-height: 1.8; margin-bottom: 15px; }
 .about-copy p:last-child { margin-bottom: 0; }
-.about-media { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: var(--shadow); }
-.about-media img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.about-media { display: flex; flex-direction: column; gap: 12px; height: 100%; min-height: 0; }
+.about-main {
+  flex: 1 1 auto; min-height: 0; border-radius: 14px; overflow: hidden;
+  border: 1px solid var(--line); background: var(--card); box-shadow: var(--shadow);
+}
+.about-main img { width: 100%; height: 100%; object-fit: cover; }
+.about-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; flex: none; }
+.about-thumb { aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--card); }
+.about-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.about-thumb:hover img { transform: scale(1.06); }
 
-/* ---------- Products (4 per row, image top / text below) ---------- */
+/* ---------- Products (8 images, 4 per row) ---------- */
 .product-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; transition: transform .2s, border-color .2s, box-shadow .2s; }
 .product-card:hover { transform: translateY(-4px); border-color: rgba(242,106,33,.5); box-shadow: var(--shadow); }
-.product-img { aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg-3); }
+.product-img { aspect-ratio: 1 / 1; overflow: hidden; background: var(--bg-3); }
 .product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
 .product-card:hover .product-img img { transform: scale(1.05); }
-.product-body { padding: 16px 18px 18px; text-align: center; }
-.product-body strong { font-size: 15px; font-weight: 800; color: #fff; }
 
 /* ---------- Sheet Metal Fabrication Services (3 icon cards) ---------- */
 .sm-grid { gap: 28px; }
@@ -726,7 +732,9 @@ html[dir="rtl"] .dropdown { left: auto; right: 0; }
   .hero-grid { grid-template-columns: 1fr; gap: 44px; }
   .globe-wrap { order: -1; }
   .globe { width: 340px; height: 340px; }
-  .about-grid { grid-template-columns: 1fr; gap: 34px; }
+  .about-grid { grid-template-columns: 1fr; gap: 26px; align-items: start; }
+  .about-media { height: auto; }
+  .about-main { flex: none; aspect-ratio: 4 / 3; }
   .product-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 760px) {

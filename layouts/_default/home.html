@@ -20,10 +20,6 @@
       <div class="cta-sub">
         <a href="{{ "/about/" | relLangURL }}" class="btn ghost">More About Axis CNC &#8594;</a>
       </div>
-      <p class="hero-note">
-        <svg class="licon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-        {{ i18n "home_hero_note" }}
-      </p>
     </div>
 
     <div class="globe-wrap" aria-hidden="true">
@@ -96,7 +92,14 @@
       <p>{{ i18n "home_about_p4" }}</p>
     </div>
     <div class="about-media reveal">
-      <img src="{{ "/assets/img/placeholders/about-placeholder.svg" | relURL }}" alt="Axis CNC workshop">
+      <div class="about-main">
+        <img src="{{ "/assets/img/about/about-main.jpg" | relURL }}" alt="Axis CNC facility">
+      </div>
+      <div class="about-thumbs">
+        <div class="about-thumb"><img src="{{ "/assets/img/about/about-1.jpg" | relURL }}" alt="CNC machining equipment"></div>
+        <div class="about-thumb"><img src="{{ "/assets/img/about/about-2.jpg" | relURL }}" alt="Precision machined parts"></div>
+        <div class="about-thumb"><img src="{{ "/assets/img/about/about-3.jpg" | relURL }}" alt="Inspection equipment"></div>
+      </div>
     </div>
   </div>
 </section>
@@ -112,8 +115,7 @@
     <div class="grid-4 product-grid">
       {{ range index $.Site.Data "home-products" }}
       <div class="product-card reveal">
-        <div class="product-img"><img src="{{ .image | relURL }}" alt="{{ i18n (printf "home_product_%d" .key) }}"></div>
-        <div class="product-body"><strong>{{ i18n (printf "home_product_%d" .key) }}</strong></div>
+        <div class="product-img"><img src="{{ .image | relURL }}" alt="Axis CNC finished product {{ .key }}"></div>
       </div>
       {{ end }}
     </div>
@@ -143,37 +145,6 @@
         </div>
         <h3>{{ i18n (printf "home_sm_%s_title" $k) }}</h3>
         <p>{{ i18n (printf "home_sm_%s_desc" $k) }}</p>
-      </div>
-      {{ end }}
-    </div>
-  </div>
-</section>
-
-<!-- TESTIMONIALS (horizontal scroll) -->
-<section class="testimonials alt" id="testimonials">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">{{ i18n "home_testi_eyebrow" }}</span>
-      <h2>{{ i18n "home_testi_title" }}</h2>
-    </div>
-    <div class="testi-controls">
-      <button type="button" class="testi-nav" data-dir="-1" aria-label="Previous testimonials">&#8592;</button>
-      <button type="button" class="testi-nav" data-dir="1" aria-label="Next testimonials">&#8594;</button>
-    </div>
-  </div>
-  <div class="testi-scroll reveal">
-    <div class="testi-track">
-      {{ range index $.Site.Data "home-testimonials" }}
-      {{ $k := .key }}
-      <div class="testi-card">
-        <p class="quote">“{{ i18n (printf "testi_%s_quote" $k) }}”</p>
-        <div class="testi-person">
-          <img src="{{ "/assets/img/placeholders/avatar-placeholder.svg" | relURL }}" alt="">
-          <div class="testi-meta">
-            <strong>{{ i18n (printf "testi_%s_name" $k) }}</strong>
-            <small>{{ i18n (printf "testi_%s_country" $k) }}</small>
-          </div>
-        </div>
       </div>
       {{ end }}
     </div>

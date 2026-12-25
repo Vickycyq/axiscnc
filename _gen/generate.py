@@ -142,7 +142,7 @@ with open(os.path.join(data_dir, "home-strip.yaml"), "w", encoding="utf-8") as f
 
 with open(os.path.join(data_dir, "home-products.yaml"), "w", encoding="utf-8") as f:
     for i in range(1, 9):
-        f.write('- key: %d\n  image: %s\n' % (i, yq("/assets/img/placeholders/product-%d.svg" % i)))
+        f.write('- key: %d\n  image: %s\n' % (i, yq("/assets/img/products/product-%d.jpg" % i)))
 
 with open(os.path.join(data_dir, "home-services.yaml"), "w", encoding="utf-8") as f:
     for key, icon in [("idea", "bulb"), ("design", "draft"), ("quality", "quality")]:
