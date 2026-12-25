@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3d3d40"/>
+      <stop offset="1" stop-color="#2b2b2e"/>
+    </linearGradient>
+    <pattern id="p" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="450" fill="url(#g)"/>
+  <rect width="600" height="450" fill="url(#p)"/>
+  <rect x="18" y="18" width="564" height="414" rx="12" fill="none" stroke="rgba(242,106,33,.35)" stroke-width="2" stroke-dasharray="8 6"/>
+  <g fill="none" stroke="#f26a21" stroke-width="3" opacity=".85">
+    <rect x="270" y="161" width="60" height="48" rx="5"/>
+    <circle cx="288" cy="179" r="6"/>
+    <path d="M270 197 l18 -16 14 12 10 -9 18 13"/>
+  </g>
+  <text x="300" y="245" text-anchor="middle" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-size="24" font-weight="700">Product 06</text>
+  <text x="300" y="273" text-anchor="middle" fill="#ff8a3c" font-family="Arial,Helvetica,sans-serif" font-size="13" letter-spacing="2">IMAGE PLACEHOLDER</text>
+</svg>

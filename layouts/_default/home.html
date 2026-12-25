@@ -1,68 +1,182 @@
 {{ define "main" }}
 
-<!-- HERO -->
-<section class="hero hero-photo">
-  <div class="container">
+<!-- HERO (layout, overlay, globe & floating tags matched to fulfill-lab.cn) -->
+<section class="hero hero-home" id="top">
+  <div class="container hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow">{{ i18n "hero_badge" }}</span>
-      <h1>{{ .Title }}</h1>
-      <p class="lead">{{ .Description }}</p>
-      <div class="hero-buttons">
-        <a href="{{ "/contact/" | relLangURL }}" class="btn lg">{{ i18n "btn_quote" }} <span class="arrow">&#8594;</span></a>
-        <a href="{{ "/services/" | relLangURL }}" class="btn ghost lg">{{ i18n "btn_explore" }}</a>
+      <span class="hero-tag">
+        <svg class="licon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+        {{ i18n "hero_badge" }}
+      </span>
+      <h1>
+        <span class="line1">{{ i18n "home_hero_line1" }}</span><br>
+        <span class="line2">{{ i18n "home_hero_line2" }}</span>
+      </h1>
+      <p class="lead">{{ i18n "home_hero_lead" }}</p>
+      <div class="cta-row">
+        <a href="{{ "/contact/" | relLangURL }}" class="btn">{{ i18n "btn_quote" }} <span class="arrow">&#8594;</span></a>
+        <a href="{{ "/services/" | relLangURL }}" class="btn">{{ i18n "btn_explore" }} <span class="arrow">&#8594;</span></a>
+      </div>
+      <div class="cta-sub">
+        <a href="{{ "/about/" | relLangURL }}" class="btn ghost">More About Axis CNC &#8594;</a>
+      </div>
+      <p class="hero-note">
+        <svg class="licon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        {{ i18n "home_hero_note" }}
+      </p>
+    </div>
+
+    <div class="globe-wrap" aria-hidden="true">
+      <div class="float-badge">{{ i18n "home_float_badge" | safeHTML }}</div>
+      <div class="globe">
+        <svg viewBox="0 0 420 420">
+          <g fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.5">
+            <ellipse cx="210" cy="210" rx="200" ry="80"/>
+            <ellipse cx="210" cy="210" rx="200" ry="140"/>
+            <ellipse cx="210" cy="210" rx="80" ry="200"/>
+            <ellipse cx="210" cy="210" rx="140" ry="200"/>
+            <line x1="10" y1="210" x2="410" y2="210"/>
+          </g>
+          <g stroke="rgba(242,106,33,.6)" stroke-width="2" fill="none" stroke-dasharray="6 5">
+            <path d="M120 140 Q210 60 290 120"/>
+            <path d="M290 120 Q360 180 330 230"/>
+            <path d="M150 300 Q200 360 250 320"/>
+            <path d="M80 230 Q110 260 150 300"/>
+          </g>
+          <g fill="none" stroke="rgba(242,106,33,.95)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M111 133l9-4 9 4v10l-9 4-9-4z M111 133l9 4 9-4 M120 137v10"/>
+            <path d="M282 126v-10h7v6l8-5v14h-15z"/>
+            <path d="M321 227h18l-4 9h-10z M330 227v-7h5l2 7 M317 241h26"/>
+            <circle cx="150" cy="300" r="10"/><path d="M145 300l4 4 6-8"/>
+            <path d="M241 313h18v12h-18z M238 313l3-7h18l3 7z M246 325v-6h6v6"/>
+            <circle cx="80" cy="230" r="5" fill="rgba(242,106,33,.95)" stroke="none"/>
+          </g>
+        </svg>
+      </div>
+      <div class="float-card fc1"><span class="ico"><svg class="licon" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span> {{ i18n "home_float1" }}</div>
+      <div class="float-card fc2"><span class="ico"><svg class="licon" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.83z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span> {{ i18n "home_float2" }}</div>
+      <div class="float-card fc3"><span class="ico"><svg class="licon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span> {{ i18n "home_float3" }}</div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPACT STRIP BELOW HERO -->
+<section class="stat-strip reveal">
+  <div class="strip-box">
+    {{ range index $.Site.Data "home-strip" }}
+    {{ $k := .key }}
+    <div class="strip-item">
+      <span class="strip-ico">
+        {{ if eq .icon "shield" }}
+        <svg class="licon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        {{ else if eq .icon "ruler" }}
+        <svg class="licon" viewBox="0 0 24 24"><path d="M21.3 8.7l-6-6a1 1 0 0 0-1.4 0L2 14.6V22h7.4l12.9-12.9a1 1 0 0 0 0-1.4z"/><path d="M14.5 5.5l4 4M11 9l3 3M7.5 12.5l3 3M4 16l3 3"/></svg>
+        {{ else }}
+        <svg class="licon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><circle cx="19" cy="17" r="3"/><path d="M19 14v-1m0 8v-1m3-3h-1m-4 0h-1"/></svg>
+        {{ end }}
+      </span>
+      <div class="strip-text">
+        <strong>{{ i18n (printf "strip_%s" $k) }}</strong>
+        <small>{{ i18n (printf "strip_%s_desc" $k) }}</small>
       </div>
     </div>
+    {{ end }}
   </div>
 </section>
 
-<!-- BENEFITS (inline stat strip below hero) -->
-<section class="stat-strip reveal">
-  <div class="container">
-    {{ range $key, $val := .Site.Data.benefits }}<div class="stat"><b>{{ i18n (printf "benefit_%s" $key) }}</b><span>{{ i18n (printf "benefit_%s_short" $key) }}</span></div>{{ end }}
+<!-- ABOUT US -->
+<section class="about-us" id="about-us">
+  <div class="container about-grid">
+    <div class="about-copy reveal">
+      <span class="eyebrow">{{ i18n "home_about_eyebrow" }}</span>
+      <h2>{{ i18n "home_about_title" }}</h2>
+      <p>{{ i18n "home_about_p1" }}</p>
+      <p>{{ i18n "home_about_p2" }}</p>
+      <p>{{ i18n "home_about_p3" }}</p>
+      <p>{{ i18n "home_about_p4" }}</p>
+    </div>
+    <div class="about-media reveal">
+      <img src="{{ "/assets/img/placeholders/about-placeholder.svg" | relURL }}" alt="Axis CNC workshop">
+    </div>
   </div>
 </section>
 
-<!-- SERVICES -->
-<section>
+<!-- PRODUCTS -->
+<section class="products-section alt" id="products">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">{{ i18n "eyebrow_services" }}</span>
-      <h2>{{ i18n "title_services" }}</h2>
+      <span class="eyebrow">{{ i18n "home_products_eyebrow" }}</span>
+      <h2>{{ i18n "home_products_title" }}</h2>
+      <p>{{ i18n "home_products_sub" }}</p>
     </div>
-    <div class="grid-3">
-      {{ range index $.Site.Data "services-order" }}
-      {{ $key := . }}{{ $svc := index $.Site.Data.services $key }}
-      <a href="{{ "/services/" | relLangURL }}#{{ $key }}" class="svc-card reveal">
-        <div class="svc-img">
-          <img src="{{ $svc.image | relURL }}" alt="{{ i18n (printf "svc_%s" $key) }}">
-          <span class="svc-tag">{{ $svc.tag }}</span>
-        </div>
-        <div class="svc-body">
-          <h3>{{ i18n (printf "svc_%s" $key) }}</h3>
-          <p>{{ i18n (printf "svc_%s_desc" $key) }}</p>
-          <span class="svc-learn">{{ i18n "btn_learn" }} <span class="arrow">&#8594;</span></span>
-        </div>
-      </a>
+    <div class="grid-4 product-grid">
+      {{ range index $.Site.Data "home-products" }}
+      <div class="product-card reveal">
+        <div class="product-img"><img src="{{ .image | relURL }}" alt="{{ i18n (printf "home_product_%d" .key) }}"></div>
+        <div class="product-body"><strong>{{ i18n (printf "home_product_%d" .key) }}</strong></div>
+      </div>
       {{ end }}
     </div>
-    <div style="text-align:center;margin-top:34px"><a href="{{ "/services/" | relLangURL }}" class="btn ghost">{{ i18n "btn_view_all" }} &#8594;</a></div>
   </div>
 </section>
 
-<!-- INDUSTRIES -->
-<section>
+<!-- SHEET METAL FABRICATION SERVICES -->
+<section class="sm-services" id="sheet-metal-services">
   <div class="container">
-    <div class="section-head reveal"><span class="eyebrow">{{ i18n "eyebrow_industries" }}</span><h2>{{ i18n "title_industries" }}</h2></div>
-    <div class="grid-4">
-      {{ range index $.Site.Data "industries-order" }}
-      {{ $key := . }}{{ $val := index $.Site.Data.industries $key }}
-      <a href="{{ "/industries/" | relLangURL }}#{{ $key }}" class="ind-card reveal">
-        <div class="ind-img"><img src="{{ $val.image | relURL }}" alt="{{ i18n (printf "ind8_%s" $key) }}"></div>
-        <div class="ind-body"><strong>{{ i18n (printf "ind8_%s" $key) }}</strong><small>{{ i18n (printf "ind8_%s_tag" $key) }}</small></div>
-      </a>
+    <div class="section-head reveal">
+      <span class="eyebrow">{{ i18n "home_sm_eyebrow" }}</span>
+      <h2>{{ i18n "home_sm_title" }}</h2>
+      <p>{{ i18n "home_sm_sub" }}</p>
+    </div>
+    <div class="grid-3 sm-grid">
+      {{ range index $.Site.Data "home-services" }}
+      {{ $k := .key }}
+      <div class="sm-card reveal">
+        <div class="sm-icon">
+          {{ if eq .icon "bulb" }}
+          <svg class="licon" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+          {{ else if eq .icon "draft" }}
+          <svg class="licon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h10M7 12h6M7 17h4"/></svg>
+          {{ else }}
+          <svg class="licon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          {{ end }}
+        </div>
+        <h3>{{ i18n (printf "home_sm_%s_title" $k) }}</h3>
+        <p>{{ i18n (printf "home_sm_%s_desc" $k) }}</p>
+      </div>
       {{ end }}
     </div>
-    <div style="text-align:center;margin-top:30px"><a href="{{ "/industries/" | relLangURL }}" class="btn ghost">{{ i18n "btn_view_all" }} &#8594;</a></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS (horizontal scroll) -->
+<section class="testimonials alt" id="testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">{{ i18n "home_testi_eyebrow" }}</span>
+      <h2>{{ i18n "home_testi_title" }}</h2>
+    </div>
+    <div class="testi-controls">
+      <button type="button" class="testi-nav" data-dir="-1" aria-label="Previous testimonials">&#8592;</button>
+      <button type="button" class="testi-nav" data-dir="1" aria-label="Next testimonials">&#8594;</button>
+    </div>
+  </div>
+  <div class="testi-scroll reveal">
+    <div class="testi-track">
+      {{ range index $.Site.Data "home-testimonials" }}
+      {{ $k := .key }}
+      <div class="testi-card">
+        <p class="quote">“{{ i18n (printf "testi_%s_quote" $k) }}”</p>
+        <div class="testi-person">
+          <img src="{{ "/assets/img/placeholders/avatar-placeholder.svg" | relURL }}" alt="">
+          <div class="testi-meta">
+            <strong>{{ i18n (printf "testi_%s_name" $k) }}</strong>
+            <small>{{ i18n (printf "testi_%s_country" $k) }}</small>
+          </div>
+        </div>
+      </div>
+      {{ end }}
+    </div>
   </div>
 </section>
 
@@ -74,25 +188,6 @@
       {{ range $i, $key := (slice "upload" "quote" "machine" "deliver") }}<div class="step reveal"><div class="num">0{{ add $i 1 }}</div><h3>{{ i18n (printf "step_%s" $key) }}</h3><p>{{ i18n (printf "step_%s_desc" $key) }}</p></div>{{ end }}
     </div>
   </div>
-</section>
-
-<!-- MATERIALS -->
-<section class="alt">
-  <div class="container">
-    <div class="section-head reveal"><span class="eyebrow">{{ i18n "eyebrow_materials" }}</span><h2>{{ i18n "title_materials" }}</h2></div>
-    <div class="grid-4">
-      {{ range $key, $val := .Site.Data.materials }}<div class="tile reveal"><span class="ti">{{ $val.short }}</span><span><strong>{{ i18n (printf "m_%s" $key) }}</strong><small>{{ $val.grade }}</small></span></div>{{ end }}
-    </div>
-  </div>
-</section>
-
-<!-- SEO TEXT -->
-<section class="alt">
-  <div class="container"><div class="reveal" style="max-width:920px">
-    <span class="eyebrow">{{ i18n "eyebrow_seo" }}</span>
-    <h2 style="margin-bottom:20px">{{ i18n "title_seo" }}</h2>
-    <p>{{ i18n "seo_body" }}</p>
-  </div></div>
 </section>
 
 <!-- FAQ -->

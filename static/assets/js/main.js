@@ -1,4 +1,5 @@
 /* Vertex CNC — shared interactions */
+document.documentElement.classList.add('js');
 document.addEventListener('DOMContentLoaded', function () {
   // Mobile menu
   var toggle = document.querySelector('.menu-toggle');
@@ -7,6 +8,17 @@ document.addEventListener('DOMContentLoaded', function () {
     toggle.addEventListener('click', function () { nav.classList.toggle('open'); });
     nav.querySelectorAll('a').forEach(function (a) {
       a.addEventListener('click', function () { nav.classList.remove('open'); });
+    });
+  }
+
+  // Testimonials horizontal scroll buttons
+  var scroller = document.querySelector('.testi-scroll');
+  if (scroller) {
+    document.querySelectorAll('.testi-nav').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var dir = parseInt(btn.getAttribute('data-dir'), 10) || 1;
+        scroller.scrollBy({ left: dir * 372, behavior: 'smooth' });
+      });
     });
   }
 

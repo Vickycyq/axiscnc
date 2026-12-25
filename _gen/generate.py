@@ -135,6 +135,22 @@ with open(os.path.join(data_dir, "blog.yaml"), "w", encoding="utf-8") as f:
 with open(os.path.join(data_dir, "blog-order.yaml"), "w", encoding="utf-8") as f:
     f.write("\n".join("- %s" % c for c in i18n_blog.CAT_KEYS) + "\n")
 
+# ---------- Revised homepage data ----------
+with open(os.path.join(data_dir, "home-strip.yaml"), "w", encoding="utf-8") as f:
+    for key, icon in [("reliable", "shield"), ("custom", "ruler"), ("engineering", "engineer")]:
+        f.write('- key: "%s"\n  icon: "%s"\n' % (key, icon))
+
+with open(os.path.join(data_dir, "home-products.yaml"), "w", encoding="utf-8") as f:
+    for i in range(1, 9):
+        f.write('- key: %d\n  image: %s\n' % (i, yq("/assets/img/placeholders/product-%d.svg" % i)))
+
+with open(os.path.join(data_dir, "home-services.yaml"), "w", encoding="utf-8") as f:
+    for key, icon in [("idea", "bulb"), ("design", "draft"), ("quality", "quality")]:
+        f.write('- key: "%s"\n  icon: "%s"\n' % (key, icon))
+
+with open(os.path.join(data_dir, "home-testimonials.yaml"), "w", encoding="utf-8") as f:
+    f.write("\n".join('- key: "t%d"' % i for i in range(1, 7)) + "\n")
+
 print("Generated i18n for", len(ALL), "languages")
 print("Generated content pages:", len(PAGES) * len(ALL))
 print("Generated data files in", data_dir)

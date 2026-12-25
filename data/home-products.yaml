@@ -1,0 +1,16 @@
+- key: 1
+  image: "/assets/img/placeholders/product-1.svg"
+- key: 2
+  image: "/assets/img/placeholders/product-2.svg"
+- key: 3
+  image: "/assets/img/placeholders/product-3.svg"
+- key: 4
+  image: "/assets/img/placeholders/product-4.svg"
+- key: 5
+  image: "/assets/img/placeholders/product-5.svg"
+- key: 6
+  image: "/assets/img/placeholders/product-6.svg"
+- key: 7
+  image: "/assets/img/placeholders/product-7.svg"
+- key: 8
+  image: "/assets/img/placeholders/product-8.svg"
