@@ -99,6 +99,11 @@
       </div>
     </div>
   </div>
+  <div class="container about-gallery">
+    {{ range $i := (slice 1 2 3 4 5 6) }}
+    <div class="about-gallery-item"><img src="{{ printf "/assets/img/about/gallery-%d.jpg" $i | relURL }}" alt="Axis CNC facility {{ $i }}"></div>
+    {{ end }}
+  </div>
 </section>
 
 <!-- PRODUCTS -->
